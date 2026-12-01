@@ -1,0 +1,112 @@
+:root {
+    --bg-gradient-start: #7EC8E3;
+    --bg-gradient-end: #0A5C8A;
+
+    --card-bg: #FFFFFF;
+    --card-radius: 10px;
+    --card-max-width: 860px;
+    --card-padding: 40px;
+
+    --title-color: #0B3D5C;
+    --title-size: 30px;
+    --text-color: #333333;
+
+    --sapo-bg: #0B3D5C;
+    --sapo-color: #FFFFFF;
+
+    --figure-width: 300px;
+    --figure-radius: 8px;
+
+    --line-height: 1.7;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+    color: var(--text-color);
+    background: linear-gradient(180deg, var(--bg-gradient-start), var(--bg-gradient-end));
+}
+
+.heritage-card {
+    max-width: var(--card-max-width);
+    margin: 0 auto;
+    padding: var(--card-padding);
+    background-color: var(--card-bg);
+    border-radius: var(--card-radius);
+    box-shadow: 0 12px 32px rgba(4, 40, 63, 0.35);
+    overflow: hidden;
+}
+
+.article-title {
+    margin: 0 0 24px;
+    color: var(--title-color);
+    font-size: var(--title-size);
+    line-height: 1.3;
+    text-align: center;
+}
+
+.heritage-card p {
+    margin: 0 0 18px;
+    line-height: var(--line-height);
+    text-align: justify;
+}
+
+.heritage-card p:last-child {
+    margin-bottom: 0;
+}
+
+.sapo {
+    margin-bottom: 26px;
+    padding: 16px 20px;
+    background-color: var(--sapo-bg);
+    color: var(--sapo-color);
+    font-style: italic;
+    text-align: left;
+    border-radius: 6px;
+}
+
+.heritage-card p:not(.sapo)::first-letter {
+    float: left;
+    padding: 4px 8px 0 0;
+    color: var(--title-color);
+    font-size: 3.4em;
+    line-height: 0.82;
+    font-weight: bold;
+}
+
+.article-figure {
+    float: right;
+    width: var(--figure-width);
+    max-width: 100%;
+    margin: 0 0 16px 22px;
+    border-radius: var(--figure-radius);
+    box-shadow: 0 6px 18px rgba(4, 40, 63, 0.25);
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .heritage-card {
+        padding: 24px 20px;
+    }
+
+    .article-title {
+        font-size: 24px;
+    }
+
+    .article-figure {
+        float: none;
+        display: block;
+        width: 100%;
+        margin: 0 0 18px;
+    }
+}
