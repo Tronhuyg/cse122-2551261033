@@ -1,0 +1,68 @@
+body {
+    margin: 0;
+    padding: 24px;
+    background-color: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+}
+
+.city-page {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: #1565C0;
+    text-transform: uppercase;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    margin: 0 0 16px 0;
+}
+
+h1 span {
+    display: block;
+    font-size: 0.7em;
+    font-weight: 700;
+}
+
+.anh-banner {
+    display: block;
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 16px 0;
+}
+
+p {
+    margin: 0 0 16px 0;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+strong {
+    font-weight: 700;
+    color: #000000;
+}
+
+.subtitle-bar {
+    background-color: #1565C0;
+    color: #ffffff;
+    text-align: right;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 17px;
+    padding: 6px 14px;
+    margin: 18px 0;
+    white-space: nowrap;
+}
+
+p::first-letter {
+    color: #C62828;
+    font-size: 3rem;
+    font-weight: bold;
+    float: left;
+    line-height: 0.85;
+    padding: 0.1rem 0.35rem 0 0;
+}
