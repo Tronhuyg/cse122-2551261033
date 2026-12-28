@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phòng thí nghiệm hiệu ứng ảnh CSS3 &amp; SVG Filter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <svg class="svg-defs" width="0" height="0" aria-hidden="true">
+        <defs>
+            <filter id="song">
+                <feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="2" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <main class="phong-lab">
+        <header>
+            <h1>Phòng thí nghiệm hiệu ứng ảnh CSS3 &amp; SVG Filter</h1>
+            <p>Chọn một trong 13 hiệu ứng bên dưới để xem thay đổi trực tiếp trên ảnh.</p>
+        </header>
+
+        <section class="khung-anh" aria-label="Khung trưng bày ảnh">
+            <div class="doi-tuong-anh eff-gray" id="doi-tuong-anh">
+                <img src="images/hoahong.gif" alt="Hoa hồng dùng để thử nghiệm hiệu ứng CSS3" width="440" height="440">
+                <p class="chu-nghe-thuat">Special For You</p>
+            </div>
+            <p class="trang-thai" id="trang-thai">Hiệu ứng hiện tại: <strong>Gray</strong> — <code>filter: grayscale(1)</code></p>
+        </section>
+
+        <nav class="thanh-nut" id="thanh-nut" aria-label="Danh sách hiệu ứng ảnh">
+            <button type="button" class="active" data-effect="gray" data-css="filter: grayscale(1)">Gray</button>
+            <button type="button" data-effect="xray" data-css="filter: invert(1) grayscale(1)">Xray</button>
+            <button type="button" data-effect="invert" data-css="filter: invert(1)">Invert</button>
+            <button type="button" data-effect="fliph" data-css="transform: scaleX(-1)">FlipH</button>
+            <button type="button" data-effect="flipv" data-css="transform: scaleY(-1)">FlipV</button>
+            <button type="button" data-effect="glow" data-css="filter: drop-shadow(0 0 14px #ffd700)">Glow</button>
+            <button type="button" data-effect="shadow" data-css="filter: drop-shadow(6px 6px 8px rgba(0,0,0,0.65))">Shadow</button>
+            <button type="button" data-effect="bold-shadow" data-css="filter: drop-shadow(8px 8px 0 #000000)">Bold Shadow</button>
+            <button type="button" data-effect="drop-shadow" data-css="filter: drop-shadow(12px 14px 12px rgba(255,215,0,0.5))">DropShadow</button>
+            <button type="button" data-effect="blur" data-css="filter: blur(3px)">Blur</button>
+            <button type="button" data-effect="wave" data-css="filter: url(#song); transform: skewX(6deg)">Wave</button>
+            <button type="button" data-effect="mask" data-css="filter: contrast(1.8) brightness(0.85)">Mask</button>
+            <button type="button" data-effect="alpha" data-css="filter: opacity(0.4)">Alpha</button>
+        </nav>
+    </main>
+
+    <script>
+        const doiTuong = document.getElementById("doi-tuong-anh");
+        const thanhNut = document.getElementById("thanh-nut");
+        const trangThai = document.getElementById("trang-thai");
+
+        thanhNut.addEventListener("click", (event) => {
+            const btn = event.target.closest("button");
+            if (!btn) return;
+            thanhNut.querySelectorAll("button").forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+            doiTuong.className = `doi-tuong-anh eff-${btn.dataset.effect}`;
+            trangThai.innerHTML = `Hiệu ứng hiện tại: <strong>${btn.textContent}</strong> — <code>${btn.dataset.css}</code>`;
+        });
+    </script>
+</body>
+</html>
