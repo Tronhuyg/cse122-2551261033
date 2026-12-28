@@ -1,0 +1,223 @@
+:root {
+    --color-bg: #f5f3ff;
+    --color-surface: #ffffff;
+    --color-primary: #6d28d9;
+    --color-primary-dark: #5b21b6;
+    --color-line: #ede9fe;
+    --color-text: #1f2937;
+    --color-done: #9ca3af;
+    --color-delete-bg: #fde2e2;
+    --color-delete-text: #b91c1c;
+    --shadow-card: 0 14px 34px rgba(0, 0, 0, 0.1);
+    --font-main: "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 36px 16px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    line-height: 1.5;
+}
+
+.page-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.ung-dung {
+    width: 100%;
+    max-width: 600px;
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+header {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    padding: 18px 24px;
+}
+
+header h1 {
+    margin: 0 0 4px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+    color: #ede9fe;
+}
+
+.thanh-nhap {
+    display: flex;
+    gap: 10px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--color-line);
+    background-color: #faf8ff;
+}
+
+.thanh-nhap input {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #d8b4fe;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 14.5px;
+}
+
+.thanh-nhap input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.16);
+}
+
+.thanh-nhap button {
+    padding: 10px 20px;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.thanh-nhap button:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+.ds-viec {
+    list-style: none;
+    margin: 0;
+    padding: 0 24px;
+}
+
+.ds-viec li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px dashed var(--color-line);
+}
+
+.ds-viec li:last-child {
+    border-bottom: none;
+}
+
+.muc-chon {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    text-align: left;
+    font: inherit;
+    color: inherit;
+}
+
+.o-kiem {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--color-primary);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: transparent;
+    font-size: 13px;
+    font-weight: 700;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.ten-viec {
+    word-break: break-word;
+    font-size: 15px;
+    transition: color 0.2s ease;
+}
+
+li.done .o-kiem {
+    background-color: var(--color-primary);
+    color: #ffffff;
+}
+
+li.done .ten-viec {
+    text-decoration: line-through;
+    color: var(--color-done);
+}
+
+.nut-xoa {
+    background-color: var(--color-delete-bg);
+    color: var(--color-delete-text);
+    border: none;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.nut-xoa:hover {
+    background-color: #fecaca;
+    transform: translateY(-1px);
+}
+
+.rong {
+    padding: 20px 0;
+    text-align: center;
+    color: var(--color-done);
+    font-style: italic;
+}
+
+.chan-trang {
+    padding: 13px 24px;
+    background-color: #faf8ff;
+    border-top: 1px solid var(--color-line);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 14px 10px;
+    }
+
+    header,
+    .thanh-nhap,
+    .ds-viec,
+    .chan-trang {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .thanh-nhap {
+        flex-direction: column;
+    }
+
+    .thanh-nhap button {
+        width: 100%;
+    }
+}
