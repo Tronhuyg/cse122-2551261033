@@ -1,0 +1,28 @@
+:root {
+    --card-img-height: 180px;
+}
+
+.card-img-top {
+    height: var(--card-img-height);
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card {
+    overflow: hidden;
+    transition: transform 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card:hover .card-img-top {
+    transform: scale(1.03);
+}
+
+@media (max-width: 600px) {
+    .card-img-top {
+        height: 200px;
+    }
+}
