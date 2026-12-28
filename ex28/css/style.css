@@ -1,0 +1,36 @@
+:root {
+    --carousel-max-width: 900px;
+    --slide-height: 360px;
+}
+
+.container {
+    max-width: var(--carousel-max-width);
+}
+
+.slide-img {
+    height: var(--slide-height);
+    object-fit: cover;
+}
+
+.caption-box {
+    max-width: calc(100% - 2rem);
+}
+
+@media (max-width: 600px) {
+    .slide-img {
+        height: 240px;
+    }
+
+    .caption-box {
+        padding: 0.5rem 0.9rem !important;
+        margin-bottom: 2.75rem !important;
+    }
+
+    .caption-box h5 {
+        font-size: 1rem;
+    }
+
+    .caption-box p {
+        font-size: 0.85rem;
+    }
+}
