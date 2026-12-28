@@ -1,0 +1,49 @@
+:root {
+    --sidebar-width: 230px;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    flex: 0 0 var(--sidebar-width);
+}
+
+.progress {
+    --bs-progress-height: 6px;
+}
+
+.stat-card {
+    transition: transform 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .dashboard-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        flex: 0 0 auto;
+    }
+
+    .sidebar .nav {
+        flex-direction: row !important;
+        flex-wrap: wrap;
+        margin-top: 0.75rem !important;
+    }
+
+    .sidebar .nav-item {
+        flex: 1 1 auto;
+    }
+
+    .sidebar .nav-link {
+        justify-content: center !important;
+    }
+
+    main {
+        padding: 1rem !important;
+    }
+}
