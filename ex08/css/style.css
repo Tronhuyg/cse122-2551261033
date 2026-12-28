@@ -1,0 +1,252 @@
+:root {
+    --color-bg: #eef3f8;
+    --color-surface: #ffffff;
+    --color-primary: #1668c1;
+    --color-primary-dark: #0e4a8c;
+    --color-nav-bg: #f7fafd;
+    --color-border: #dce6f2;
+    --color-text: #222831;
+    --color-muted: #5c6b7a;
+    --font-main: "Segoe UI", Arial, sans-serif;
+    --max-width: 1040px;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 20px 16px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 14.5px;
+    line-height: 1.55;
+}
+
+.trang-tin {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    background-color: var(--color-surface);
+    border-radius: 6px;
+    box-shadow: 0 8px 24px rgba(22, 104, 193, 0.08);
+    overflow: hidden;
+}
+
+.dau-trang {
+    padding: 18px 24px;
+    border-bottom: 3px solid var(--color-primary);
+    background-color: var(--color-surface);
+}
+
+.dau-trang h1 {
+    margin: 0;
+    color: var(--color-primary);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.khung-chinh {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+}
+
+nav {
+    padding: 16px 14px;
+    background-color: var(--color-nav-bg);
+    border-right: 1px solid var(--color-border);
+}
+
+.tieu-de-menu {
+    margin: 0 0 10px;
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    color: var(--color-muted);
+    text-transform: uppercase;
+}
+
+nav a {
+    display: block;
+    padding: 7px 8px;
+    color: var(--color-primary);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: #e6f0fb;
+    color: var(--color-primary-dark);
+    transform: translateX(2px);
+}
+
+main {
+    padding: 18px 24px 24px;
+}
+
+.chuyen-muc + .chuyen-muc {
+    margin-top: 24px;
+}
+
+.thanh-cm {
+    margin: 0 0 14px;
+    padding: 7px 12px;
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 3px;
+}
+
+.bai-nho {
+    display: grid;
+    grid-template-columns: 1fr 140px;
+    gap: 16px;
+    align-items: start;
+    padding: 10px 0 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.bai-nho:last-of-type {
+    border-bottom: none;
+}
+
+.noi-dung-bai h3 {
+    margin: 0 0 6px;
+    color: var(--color-primary);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.noi-dung-bai p {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 14px;
+}
+
+.anh-bai {
+    margin: 0;
+    width: 140px;
+    overflow: hidden;
+    border-radius: 4px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+}
+
+.anh-bai img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.anh-bai img:hover {
+    transform: scale(1.04);
+}
+
+.ghi-chu-cap-nhat {
+    margin: 0 0 12px;
+    color: var(--color-muted);
+    font-style: italic;
+}
+
+.ve-dau-trang {
+    display: inline-block;
+    margin-top: 6px;
+    color: var(--color-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.ve-dau-trang:hover,
+.ve-dau-trang:focus-visible {
+    text-decoration: underline;
+}
+
+.chan-trang {
+    padding: 12px 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--color-muted);
+    background-color: var(--color-nav-bg);
+    border-top: 1px solid var(--color-border);
+}
+
+.chan-trang p {
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .khung-chinh {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+    }
+
+    .tieu-de-menu {
+        width: 100%;
+        margin-bottom: 4px;
+        padding: 0;
+    }
+
+    nav a {
+        padding: 6px 10px;
+        background-color: var(--color-surface);
+        border: 1px solid var(--color-border);
+    }
+
+    nav a:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px 8px;
+    }
+
+    .dau-trang {
+        padding: 14px 16px;
+    }
+
+    .dau-trang h1 {
+        font-size: 20px;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .bai-nho {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .anh-bai {
+        width: 100%;
+        max-width: 280px;
+    }
+}
