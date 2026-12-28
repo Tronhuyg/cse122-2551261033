@@ -1,0 +1,200 @@
+:root {
+    --color-bg: #f1f5f9;
+    --color-surface: #ffffff;
+    --color-primary: #0f766e;
+    --color-primary-dark: #115e59;
+    --color-border: #cbd5e1;
+    --color-reset-bg: #e2e8f0;
+    --color-reset-hover: #cbd5e1;
+    --color-text: #1e293b;
+    --color-muted: #ccfbf1;
+    --shadow-card: 0 14px 36px rgba(15, 23, 42, 0.12);
+    --font-main: "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.page-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.the-form {
+    width: 100%;
+    max-width: 660px;
+    background-color: var(--color-surface);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+}
+
+header {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+    padding: 20px 26px;
+}
+
+header h1 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+header p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--color-muted);
+}
+
+form {
+    padding: 24px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.dong-2-cot {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.truong {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--color-text);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+select,
+textarea {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    font: inherit;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.dong-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.dong-check input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.dong-check label {
+    font-weight: 400;
+    cursor: pointer;
+}
+
+.hang-nut {
+    display: flex;
+    gap: 12px;
+    padding-top: 4px;
+}
+
+.nut-gui,
+.nut-xoa {
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.nut-gui {
+    background-color: var(--color-primary);
+    color: var(--color-surface);
+}
+
+.nut-gui:hover {
+    background-color: var(--color-primary-dark);
+    transform: translateY(-1px);
+}
+
+.nut-xoa {
+    background-color: var(--color-reset-bg);
+    color: var(--color-text);
+}
+
+.nut-xoa:hover {
+    background-color: var(--color-reset-hover);
+    transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 14px 10px;
+    }
+
+    header {
+        padding: 16px 18px;
+    }
+
+    header h1 {
+        font-size: 20px;
+    }
+
+    form {
+        padding: 18px;
+    }
+
+    .dong-2-cot {
+        grid-template-columns: 1fr;
+    }
+
+    .hang-nut {
+        flex-direction: column;
+    }
+
+    .nut-gui,
+    .nut-xoa {
+        width: 100%;
+    }
+}
