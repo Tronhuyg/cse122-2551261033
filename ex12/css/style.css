@@ -1,0 +1,171 @@
+:root {
+    --color-red: #c62828;
+    --color-blue: #1565c0;
+    --color-blue-dark: #0d47a1;
+    --color-border: #cccccc;
+    --color-card: rgba(255, 255, 255, 0.94);
+    --font-main: "Segoe UI", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 32px 16px;
+    background: #f4efe4 url("../images/Nen.gif") repeat;
+    font-family: var(--font-main);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #1f2937;
+}
+
+.khung-bai {
+    width: 100%;
+    max-width: 420px;
+    background-color: var(--color-card);
+    border-radius: 10px;
+    padding: 24px 22px;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.14);
+    text-align: center;
+}
+
+.dau-trang h1 {
+    margin: 0 0 16px;
+    font-size: 20px;
+    color: var(--color-blue);
+}
+
+.to-lich {
+    border: 1px solid var(--color-border);
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 18px 14px;
+    box-shadow: inset 0 0 0 3px #f8fafc;
+    transition: transform 0.25s ease;
+}
+
+.to-lich:hover {
+    transform: translateY(-2px);
+}
+
+.to-lich .nam {
+    color: var(--color-red);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.to-lich .thang {
+    color: var(--color-blue);
+    font-size: 18px;
+    font-weight: 700;
+    margin-top: 4px;
+}
+
+.to-lich .ngay {
+    color: var(--color-red);
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.1;
+    margin: 6px 0;
+}
+
+.to-lich .thu {
+    color: var(--color-blue);
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.chao {
+    color: var(--color-red);
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 600;
+    margin: 16px 0;
+}
+
+#form-lich {
+    border: 2px solid var(--color-blue);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    background-color: #ffffff;
+}
+
+.o-nhap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-blue);
+    text-align: left;
+}
+
+.o-nhap input {
+    width: 64px;
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
+    text-align: center;
+}
+
+.o-nhap.o-nam input {
+    width: 82px;
+}
+
+#form-lich button {
+    padding: 7px 16px;
+    background-color: var(--color-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+#form-lich button:hover {
+    background-color: var(--color-blue-dark);
+    transform: translateY(-1px);
+}
+
+.thong-bao-loi {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--color-red);
+    min-height: 18px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 16px 10px;
+    }
+
+    .khung-bai {
+        padding: 18px 14px;
+    }
+
+    #form-lich {
+        gap: 8px;
+    }
+
+    #form-lich button {
+        width: 100%;
+    }
+}
