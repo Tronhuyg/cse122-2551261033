@@ -1,0 +1,25 @@
+:root {
+    --club-card-max: 720px;
+}
+
+.club-card {
+    max-width: var(--club-card-max);
+    overflow: hidden;
+}
+
+@media (max-width: 600px) {
+    .club-card .card-body {
+        padding: 1rem;
+    }
+
+    .club-card .text-end {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .club-card .text-end button {
+        width: 100%;
+        margin-inline-end: 0 !important;
+    }
+}
