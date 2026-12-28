@@ -1,0 +1,113 @@
+:root {
+    --color-bg: #fdfaf3;
+    --color-gold: #c9a227;
+    --color-dashed: #e07b00;
+    --color-red: #c62828;
+    --color-text: #27272a;
+    --font-main: "Times New Roman", Times, serif;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 36px 16px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-main);
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.page-wrapper {
+    display: flex;
+    justify-content: center;
+}
+
+.bai-viet {
+    width: 100%;
+    max-width: 880px;
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.khung-anh {
+    margin: 0;
+}
+
+.bai-viet img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.25s ease;
+}
+
+.bai-viet img:hover {
+    transform: scale(1.03);
+}
+
+h1 {
+    margin: 0 0 16px;
+    color: var(--color-gold);
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-shadow: 1px 1px 0 #ffffff, 2px 2px 4px rgba(0, 0, 0, 0.25);
+}
+
+.noi-dung {
+    border: 2px dashed var(--color-dashed);
+    border-radius: 8px;
+    padding: 20px;
+    background-color: #ffffff;
+}
+
+.noi-dung p {
+    margin: 0 0 14px;
+}
+
+.noi-dung p:last-child {
+    margin-bottom: 0;
+}
+
+.nhan-do {
+    color: var(--color-red);
+    font-weight: 700;
+}
+
+@media (max-width: 720px) {
+    .bai-viet {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .khung-anh {
+        max-width: 440px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 18px 12px;
+        font-size: 16px;
+    }
+
+    .noi-dung {
+        padding: 16px;
+    }
+}
